@@ -15,87 +15,67 @@ public class DriveManager {
     private DcMotor backLeftDrive = null;
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
-
-
+    
+    
     // initializer
     DriveManager(HardwareMap hardwareMap, Gamepad gamepad) {
         // store data
         this.gamepad = gamepad;
-
+        
         // initialize motors
         frontLeftDrive = hardwareMap.get(DcMotor.class, "front_left_drive");
         backLeftDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
         frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
-
+        
         // set their directions
         frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.REVERSE);
         backRightDrive.setDirection(DcMotor.Direction.REVERSE);
     }
-
-    // drives to a specified coordinate
-    // public void driveTo(double x, double y) {
-    //     // calculate the unit distance to coords
-    //     double dx = x - coordX;
-    //     double dy = y - coordY;
-
-    //     // turn it into vectors and then powers
-    //     double axial = -dy;
-    //     double lateral = dx;
-    //     double frontLeftPower = axial + lateral;
-    //     double frontRightPower = axial - lateral;
-    //     double backLeftPower = axial - lateral;
-    //     double backRightPower = axial + lateral;
-
-    //     // normalize all powers
-    //     double max = Math.max(Math.abs(frontLeftPower), Math.abs(frontRightPower));
-    //     max = Math.max(max, Math.abs(backLeftPower));
-    //     max = Math.max(max, Math.abs(backRightPower));
-    //     // the highest power must be 1
-    //     frontLeftPower  /= max;
-    //     frontRightPower /= max;
-    //     backLeftPower   /= max;
-    //     backRightPower  /= max;
-
-    // }
-
+    
+    // gets the four motors in the order fl, bl, fr, br
+    public DcMotor[] getMotors() {
+        return new DcMotor[]{
+            frontLeftDrive, 
+            backLeftDrive, 
+            frontRightDrive, 
+            backRightDrive
+        };
+    }
+    
     /**
-     * drives the robot forward for a specified amount of tps and seconds
-     */
-    public void driveFor(boolean direction) {
-
-        // go
+     * starts driving the robot forward in a specified direction
+     * (true = forward, false = backward)
+    */
+    public void drive(boolean direction) {
         frontLeftDrive.setPower((direction) ? 1 : -1);
         backLeftDrive.setPower((direction) ? 1 : -1);
         frontRightDrive.setPower((direction) ? 1 : -1);
         backRightDrive.setPower((direction) ? 1 : -1);
-
-
     }
+    
+    // stops all motors
     public void stopMotors() {
-
         frontLeftDrive.setPower(0);
         backLeftDrive.setPower(0);
         frontRightDrive.setPower(0);
         backRightDrive.setPower(0);
-
-
     }
-
-    // rotate the robot for a certain amount of seconds
-    public void rotateFor(boolean rightwards) {
-
-
-        // ternaries help set the powers to opposite wats
+    
+    // starts rotating the robot in a certain direction
+    public void rotate(boolean rightwards) {
+        
+        
+        // ternaries help set the powers to opposite watts
         frontLeftDrive.setPower((rightwards) ? 1 : -1);
         backLeftDrive.setPower((rightwards) ? 1 : -1);
         frontRightDrive.setPower((rightwards) ? -1 : 1);
         backRightDrive.setPower((rightwards) ? -1 : 10);
-
+        
     }
-
+    
     // drives the robot using gamepad inputs
     public void driveManual() {
         double max;
@@ -121,7 +101,7 @@ public class DriveManager {
             backLeftPower   /= max;
             backRightPower  /= max;
         }
-
+        
         // send power to motors
         frontLeftDrive.setPower(frontLeftPower);
         frontRightDrive.setPower(frontRightPower);
